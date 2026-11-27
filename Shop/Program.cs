@@ -14,10 +14,10 @@ class Program
         DaoJsonRepository<ClientDao> clientsJson = new("../tmp/clients.json");
         DaoJsonRepository<GoodDao> goodsJson = new("../tmp/goods.json");
 
-        ShopContext context = new("../tmp/shops.db");
-        ShopDaoDataBaseRepository shopsDb = new(context);
-        ClientDaoDataBaseRepository clientsDb = new(context);
-        GoodDaoDataBaseRepository goodsDb = new(context);
+        ShopEntityContext context = new("../tmp/shops.db");
+        DaoDataBaseRepository<ShopDao> shopsDb = new(context);
+        DaoDataBaseRepository<ClientDao> clientsDb = new(context);
+        DaoDataBaseRepository<GoodDao> goodsDb = new(context);
 
         shopsXml.Create();
         shopsJson.Create();
