@@ -1,22 +1,19 @@
 using Core;
 
-namespace Shop.Dal;
+namespace Shop.Dal.Entities;
 
-public class GoodDao : IPrimary
+public class ShopDao : IPrimary
 {
     public long Id { set; get; }
     public string Name { set; get; } = "";
     public string Code { set; get; } = "";
-    public decimal Cost { set; get; }
 
-    public GoodDao(long id, string name, string code, decimal cost)
+    public ShopDao(long id, string name, string code)
     {
         Id = id;
         Name = name;
         Code = code;
-        Cost = cost;
     }
 
-    public GoodDao() { }
+    public ShopDao() { }
 }
-

@@ -1,0 +1,6 @@
+@Shop.Uil_HostAddress = http://localhost:5040
+
+GET {{Shop.Uil_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

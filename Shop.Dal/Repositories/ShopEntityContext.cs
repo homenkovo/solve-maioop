@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Shop.Dal.Entities;
 
-namespace Shop.Dal;
+namespace Shop.Dal.Repositories;
 
 public sealed class ShopEntityContext : DbContext {
     public string DataSource { get; private set; }

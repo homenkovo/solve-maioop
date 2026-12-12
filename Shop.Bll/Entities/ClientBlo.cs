@@ -1,13 +1,13 @@
 using Core;
 
-namespace Shop.Bll;
+namespace Shop.Bll.Entities;
 
-class ClientBlo : IPrimary
+public class ClientBlo : IPrimary
 {
     public long Id { private set; get; }
     public string FirstName { set; get; }
     public string LastName { set; get; }
-    public string Patronymic { set; get; }
+    public string? Patronymic { set; get; }
     public DateOnly Birthday { set; get; }
     public int Year
     {
@@ -21,7 +21,7 @@ class ClientBlo : IPrimary
 
     private static readonly Random random = new();
 
-    public ClientBlo(string firstname, string lastname, string patronymic = "", DateOnly? birthday = null, long id = 0)
+    public ClientBlo(string firstname = "", string lastname = "", string? patronymic = null, DateOnly? birthday = null, long id = 0)
     {
         FirstName = firstname;
         LastName = lastname;
@@ -30,9 +30,9 @@ class ClientBlo : IPrimary
         Id = id;
         while (Id == 0)
         {
-            Id = random.NextInt64();
+            Id = random.NextInt64() & 0x1fffffffffffff; // fckn js
         }
     }
 
-    public ClientBlo(long id, string firstname, string lastname, string patronymic, DateOnly birthday) : this(firstname, lastname, patronymic, birthday, id) { }
+    public ClientBlo(long id, string firstname, string lastname, string? patronymic, DateOnly birthday) : this(firstname, lastname, patronymic, birthday, id) { }
 }

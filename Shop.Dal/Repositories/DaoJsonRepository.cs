@@ -1,9 +1,9 @@
 using System.Text.Json;
 using Core;
 
-namespace Shop.Dal;
+namespace Shop.Dal.Repositories;
 
-public class DaoJsonRepository<T> where T : IPrimary
+public class DaoJsonRepository<T> : IDaoRepository<T> where T : IPrimary
 {
     public string Filename { get; }
 

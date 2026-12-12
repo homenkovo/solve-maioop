@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Core;
+using Shop.Dal.Entities;
 
-namespace Shop.Dal;
+namespace Shop.Dal.Repositories;
 
-public class DaoDataBaseRepository<T> where T : class, IPrimary
+public class DaoDataBaseRepository<T> : IDaoRepository<T> where T : class, IPrimary
 {
     public ShopEntityContext Context { get; }
 

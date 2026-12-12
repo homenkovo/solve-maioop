@@ -1,4 +1,5 @@
-using Shop.Dal;
+using Shop.Dal.Entities;
+using Shop.Dal.Repositories;
 
 class Program
 {
@@ -46,7 +47,7 @@ class Program
         goodsDb.Create();
         for (int i = 1; i <= 30; ++i)
         {
-            GoodDao good = new GoodDao(i, $"Good {i}", $"Code {i}", 10);
+            GoodDao good = new GoodDao(i, $"Good {i}", $"Code {i}");
             goodsXml.Update(good);
             goodsJson.Update(good);
             goodsDb.Update(good);

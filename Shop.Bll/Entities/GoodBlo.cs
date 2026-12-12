@@ -1,6 +1,6 @@
 using Core;
 
-namespace Shop.Dal;
+namespace Shop.Bll.Entities;
 
 public class GoodBlo : IPrimary
 {
@@ -37,21 +37,18 @@ public class GoodBlo : IPrimary
         get => _code;
     }
 
-    public decimal Cost { set; get; }
-
     private static readonly Random random = new();
-    public GoodBlo(string name, string code, decimal cost, long id = 0)
+    public GoodBlo(string name = "", string code = "", long id = 0)
     {
         Name = name;
         Code = code;
-        Cost = cost;
         Id = id;
         while (Id == 0)
         {
-            Id = random.NextInt64();
+            Id = random.NextInt64() & 0x1fffffffffffff; // fckn js
         }
     }
 
-    public GoodBlo(long id, string name, string code, decimal cost) : this(name, code, cost, id) { }
+    public GoodBlo(long id, string name, string code) : this(name, code, id) { }
 }
 

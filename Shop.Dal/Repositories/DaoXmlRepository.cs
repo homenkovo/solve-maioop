@@ -2,9 +2,9 @@ using System.Xml.Serialization;
 using System.Text;
 using Core;
 
-namespace Shop.Dal;
+namespace Shop.Dal.Repositories;
 
-public class DaoXmlRepository<T> where T : IPrimary
+public class DaoXmlRepository<T> : IDaoRepository<T> where T : IPrimary
 {
     private static XmlSerializer serializer = new XmlSerializer(typeof(List<T>));
 

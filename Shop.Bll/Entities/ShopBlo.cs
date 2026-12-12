@@ -1,6 +1,6 @@
 using Core;
 
-namespace Shop.Bll;
+namespace Shop.Bll.Entities;
 
 public class ShopBlo : IPrimary
 {
@@ -39,14 +39,14 @@ public class ShopBlo : IPrimary
 
     private static readonly Random random = new();
 
-    public ShopBlo(string name, string code, long id = 0)
+    public ShopBlo(string name = "", string code = "", long id = 0)
     {
         Name = name;
         Code = code;
         Id = id;
         while (Id == 0)
         {
-            Id = random.NextInt64();
+            Id = random.NextInt64() & 0x1fffffffffffff; // fckn js
         }
     }
 
