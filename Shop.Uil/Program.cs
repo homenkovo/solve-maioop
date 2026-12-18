@@ -29,7 +29,7 @@ builder.Services.AddOpenApi(options =>
     });
 });
 
-builder.Services.AddScoped<ShopEntityContext, ShopEntityContext>(_ => new ShopEntityContext("./tmp/shop.db")); // nah use windows // ShopEntityContext("/tmp/shop.db")); // Nah use ssd?
+builder.Services.AddScoped<ShopEntityContext, ShopEntityContext>(_ => new ShopEntityContext("/tmp/shop.db"));
 builder.Services.AddScoped<IService<ClientBlo>, Service<ClientBlo>>();
 builder.Services.AddScoped<IService<GoodBlo>, Service<GoodBlo>>();
 builder.Services.AddScoped<IService<ShopBlo>, Service<ShopBlo>>();
@@ -62,4 +62,3 @@ app.MapControllers();
 app.UseCors(builder => builder.WithOrigins("http://localhost:3000").AllowAnyMethod().AllowAnyHeader());
 
 app.Run();
-

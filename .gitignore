@@ -63,3 +63,5 @@ clients.txt
 goods.txt
 shops.txt
 *.tmp
+.wine
+
