@@ -15,7 +15,7 @@ public class ClientDao : IPrimary
         Id = id;
         FirstName = firstName;
         LastName = lastName;
-        patronymic = Patronymic;
+        Patronymic = patronymic;
         Birthday = birthday;
     }
 
